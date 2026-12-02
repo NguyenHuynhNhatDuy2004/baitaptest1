@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CHI TIẾT ĐƠN HÀNG"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#1565C0"
+        android:gravity="center"
+        android:paddingBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/txtCTMaDon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mã đơn:"/>
+
+    <TextView
+        android:id="@+id/txtCTTenKhach"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tên khách:"/>
+
+    <TextView
+        android:id="@+id/txtCTSoLuong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Số lượng:"/>
+
+    <TextView
+        android:id="@+id/txtCTVietTat"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tên viết tắt:"/>
+
+    <TextView
+        android:id="@+id/txtCTNhomDon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nhóm phân loại:"/>
+
+    <TextView
+        android:id="@+id/txtCTTienGoc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tiền gốc:"
+        android:textStyle="bold"
+        android:textColor="#16803C"/>
+
+</LinearLayout>
