@@ -9,9 +9,17 @@ import java.text.NumberFormat
 import java.util.Locale
 
 class DonHangAdapter(
-    private var danhSach: List<DonHang>,
+    danhSach: List<DonHang>,
     private val onItemClick: (DonHang) -> Unit
 ) : RecyclerView.Adapter<DonHangAdapter.DonHangViewHolder>() {
+
+    // Danh sách gốc
+    private var danhSachGoc = danhSach.toList()
+
+    // Danh sách đang hiển thị
+    private var danhSachHienThi = danhSach.toList()
+
+    private var tuKhoa = ""
 
     class DonHangViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
@@ -45,7 +53,7 @@ class DonHangAdapter(
         position: Int
     ) {
 
-        val donHang = danhSach[position]
+        val donHang = danhSachHienThi[position]
 
         val tienGoc = donHang.soLuong_2119 * 10000
 
@@ -66,21 +74,43 @@ class DonHangAdapter(
     }
 
     override fun getItemCount(): Int {
-        return danhSach.size
+        return danhSachHienThi.size
     }
 
-    // Cập nhật danh sách
+    // Cập nhật danh sách gốc
     fun capNhatDanhSach(danhSachMoi: List<DonHang>) {
-        danhSach = danhSachMoi.toList()
+
+        danhSachGoc = danhSachMoi.toList()
+
+        locDanhSach(tuKhoa)
+    }
+
+    // Tìm kiếm đơn hàng
+    fun locDanhSach(tuKhoaMoi: String) {
+
+        tuKhoa = tuKhoaMoi.trim()
+
+        danhSachHienThi = if (tuKhoa.isEmpty()) {
+
+            danhSachGoc
+
+        } else {
+
+            danhSachGoc.filter {
+                it.tenKhach_2119.contains(
+                    tuKhoa,
+                    ignoreCase = true
+                )
+            }
+        }
+
         notifyDataSetChanged()
     }
 
-    // Định dạng tiền Việt Nam
     private fun dinhDangTien(tien: Int): String {
-        val formatter = NumberFormat.getNumberInstance(
-            Locale("vi", "VN")
-        )
 
-        return formatter.format(tien) + "đ"
+        return NumberFormat.getNumberInstance(
+            Locale("vi", "VN")
+        ).format(tien) + "đ"
     }
 }

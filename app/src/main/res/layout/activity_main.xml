@@ -80,6 +80,18 @@
         android:paddingTop="16dp"
         android:paddingBottom="8dp"/>
 
+    <!-- Ô tìm kiếm đơn hàng -->
+    <EditText
+        android:id="@+id/edtTimKiem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Tìm kiếm theo tên khách hàng..."
+        android:singleLine="true"
+        android:inputType="text"
+        android:drawableStart="@android:drawable/ic_menu_search"
+        android:padding="12dp"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="#1976D2"/>
     <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvDon"
